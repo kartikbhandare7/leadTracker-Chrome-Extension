@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>practice</title>
+    <style>
+        html,body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        #box {
+            cursor: pointer;
+            background-color: lightseagreen;
+            padding: 40px;
+            width: 200px;
+            text-align: center;
+            margin: 20px auto;
+            color: white;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">Open the box</div>
+    <div id="button"></div>
+    <button id="btn">Jane score</button>
+
+
+    <script>
+        let openBox = document.getElementById("box")
+
+        openBox.addEventListener("click", function(){
+            console.log("I want to open the box!")
+        })
+
+        let button= document.getElementById("button")
+        button.innerHTML="<button> buy! </button>"
+        button.addEventListener("click", function () {
+            button.innerHTML +="<p>thanks for buying </p>"
+        })
+        const sender = " kartik"
+        const recipient = " james"
+        const email = `hey ${recipient} how is it going? cheers ${sender}`
+        console.log(email)
+
+        localStorage.setItem ("myName","kartikbhander")
+        
+        let name = localStorage.getItem("myName")
+        console.log(name) 
+        localStorage.clear()
+
+
+        //practice questions
+        //Q1
+        
+        const player = " kartik"
+        const opponent = " james"
+        const game= "AmazingFighter"
+        let points = 0
+        let hasWon =false
+
+        points += 100
+        hasWon = true
+
+        if(hasWon) {
+            console.log(`${player} got ${points} points and won the ${game} game`)
+        }
+        else{
+            console.log(`the winner is ${opponent}! ${player} lost the game`)
+
+        }
+        
+        //Q2
+
+        let course = ["learn CSS animation", "UI design fundamentals","INtro to clean code"]
+
+        function logItmes(){
+            for (let i = 0; i<course.length; i++){
+                console.log(course[i])
+            }
+        }
+        logItmes()
+
+
+        //Q3
+
+        let myName=localStorage.getItem("name")
+        console.log(myName)
+        
+        
+        //Q4
+
+        let data =[
+            {
+                player:"jane",
+                score:52
+            },
+            {
+                player:"mark",
+                score:41
+            }
+
+        ]
+
+        let buttonEl= document.getElementById("btn")
+        buttonEl.addEventListener("click",function (){
+            console.log(data[0].score)
+        })
+        
+
+        //Q5
+        //generate sentences
+
+        function largestCountries (desc, arr){
+            let baseLine = `the ${arr.length} ${desc} are`
+            let lastIndex= arr.length-1
+            for(let i = 0; i< arr.length;i++){
+                if(i === lastIndex){
+                    baseLine += arr[i]
+                }
+                else{
+                baseLine += arr[i] + ","
+            }
+        }
+            return baseLine
+        }
+
+        const sentence = largestCountries("largest countries are ", ["Chian ", "India", "USA"])
+        console.log(sentence)
+    </script>
+</body>
+</html>
